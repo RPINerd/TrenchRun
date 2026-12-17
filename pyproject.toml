@@ -26,3 +26,8 @@ issues = "https://github.com/RPINerd/TrenchRun/issues"
 [tool.uv.build-backend]
 module-name = "trenchrun"
 module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
