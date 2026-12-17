@@ -7,7 +7,12 @@ import time
 
 import config as cfg
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger(__name__)
 
 
 def timeit(func: callable) -> callable:
@@ -17,7 +22,7 @@ def timeit(func: callable) -> callable:
         result = func(*args, **kwargs)
         end_time = time.time()
         execution_time = end_time - start_time
-        logging.info(f"Function {func.__name__} executed in {execution_time:.4f} seconds")
+        logger.info("Function %s executed in %.4f seconds", func.__name__, execution_time)
         return result
     return wrapper
 

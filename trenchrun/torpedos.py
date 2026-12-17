@@ -1,6 +1,9 @@
 """"""
+import logging
+
 import config as cfg
-from icecream import ic
+
+logger = logging.getLogger(__name__)
 
 
 class Torpedos:
@@ -64,7 +67,11 @@ class Torpedos:
             ]
 
         if self.l_torpedo[2] < exhaust_z_limits[0] or self.l_torpedo[2] > exhaust_z_limits[1]:
-            ic(self.l_torpedo, exhaust_z_limits)
+            logger.debug(
+                "Torpedo missed exhaust port: position=%s, z_limits=%s",
+                self.l_torpedo,
+                exhaust_z_limits,
+            )
             return
 
         # TODO need to check x alignment of torpedos!

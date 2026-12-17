@@ -1,6 +1,7 @@
 """Holds classes representing each game state (Main Menu, Gameplay, Victory)"""
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -11,9 +12,10 @@ import config as cfg
 import pygame
 import render
 import utils
-from icecream import ic
 from player import PlayerShip
 from torpedos import Torpedos
+
+logger = logging.getLogger(__name__)
 
 
 class Screen:
@@ -150,7 +152,7 @@ class GameplayScreen(Screen):
             # TODO Game over screen
 
         if self.torpedos.launched and not self.torpedos.impact:
-            ic(self.torpedos)
+            logger.debug("Torpedo state: %s", self.torpedos)
             self.torpedos.travel()
             self.torpedos.check_impact()
             impact_outcome = self.torpedos.bullseye_check()
