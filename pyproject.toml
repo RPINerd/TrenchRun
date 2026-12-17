@@ -12,9 +12,17 @@ dependencies = [
     "pygame-ce>=2.5.8",
 ]
 
+[build-system]
+requires = ["uv_build>=0.13.16,<0.14"]
+build-backend = "uv_build"
+
 [project.scripts]
 trenchrun = "trenchrun.main:main"
 
 [project.urls]
 homepage = "https://github.com/RPINerd/TrenchRun"
 issues = "https://github.com/RPINerd/TrenchRun/issues"
+
+[tool.uv.build-backend]
+module-name = "trenchrun"
+module-root = ""

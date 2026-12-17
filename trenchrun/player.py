@@ -1,5 +1,5 @@
 """"""
-import config as cfg
+from . import config as cfg
 
 
 class PlayerShip:
@@ -57,8 +57,8 @@ class PlayerShip:
         """
         trench_halfwidth = cfg.TRENCH_WIDTH // 2
         trench_halfheight = cfg.TRENCH_HEIGHT // 2
-        ship_halfwidth = self.wingspan // 2
-        ship_halfheight = self.height // 2
+        ship_halfwidth = self.wingspan / 2
+        ship_halfheight = self.height / 2
 
         # Horizontal bounds checking
         if self.position[0] < (-trench_halfwidth + ship_halfwidth):

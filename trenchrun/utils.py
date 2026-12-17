@@ -5,7 +5,7 @@ import math
 import random
 import time
 
-import config as cfg
+from . import config as cfg
 
 logging.basicConfig(
     level=logging.INFO,

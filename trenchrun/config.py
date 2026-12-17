@@ -3,6 +3,8 @@ Hardcoded configuration settings for the game.
 
 All distances or sizes are in meters unless otherwise specified.
 """
+from pathlib import Path
+
 from pygame.locals import K_DOWN, K_LEFT, K_RIGHT, K_UP, K_a, K_d, K_s, K_w
 
 VERSION = "1.6"
@@ -15,7 +17,7 @@ CANVAS_HEIGHT = 768
 CANVAS_CENTER_X = CANVAS_WIDTH // 2
 CANVAS_CENTER_Y = CANVAS_HEIGHT // 2
 CANVAS_CENTER = (CANVAS_CENTER_X, CANVAS_CENTER_Y)
-FONT_STYLE = "font/DeathStar.ttf"
+FONT_STYLE = str(Path(__file__).resolve().parent / "font" / "DeathStar.ttf")
 
 # Trench Settings
 TRENCH_LENGTH = 2400

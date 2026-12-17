@@ -34,7 +34,7 @@ wheels = [
 [[package]]
 name = "trenchrun"
 version = "1.6"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "pygame-ce" },
 ]

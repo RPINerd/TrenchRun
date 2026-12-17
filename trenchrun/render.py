@@ -4,11 +4,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from screens import MainMenuScreen
-    from torpedos import Torpedos
-import config as cfg
+    from .screens import MainMenuScreen
+    from .torpedos import Torpedos
+
+from . import config as cfg
 import pygame
-import utils
+from . import utils
 
 
 def message(surface: pygame.Surface, msg: str) -> None:

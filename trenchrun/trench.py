@@ -1,10 +1,10 @@
 """
 """
 
-import config as cfg
+from . import config as cfg
 import pygame
-from screens import MainMenuScreen, Screen
-from utils import create_stars
+from .screens import MainMenuScreen, Screen
+from .utils import create_stars
 
 
 class Game:

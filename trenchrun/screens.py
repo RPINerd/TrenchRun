@@ -6,14 +6,13 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from pygame.event import Event
-    from trench import Game
+    from .trench import Game
 
-import config as cfg
+from . import config as cfg
 import pygame
-import render
-import utils
-from player import PlayerShip
-from torpedos import Torpedos
+from . import render, utils
+from .player import PlayerShip
+from .torpedos import Torpedos
 
 logger = logging.getLogger(__name__)
 
